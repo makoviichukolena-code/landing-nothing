@@ -1,0 +1,19 @@
+//- +picture({ name, alt, width, height, sizes, widths, eager }).extra-class
+mixin picture(opts)
+  - const { name, alt = '', width, height, sizes = '100vw', widths = [400, 720], eager = false, dir = '/assets/images' } = opts
+  - const set = (ext) => widths.map((w) => `${dir}/${name}-${w}.${ext} ${w}w`).join(', ')
+  - const fallback = `${dir}/${name}-${widths[widths.length - 1]}.jpg`
+  picture
+    source(type='image/avif', srcset=set('avif'), sizes=sizes)
+    source(type='image/webp', srcset=set('webp'), sizes=sizes)
+    img(
+      src=fallback,
+      srcset=set('jpg'),
+      sizes=sizes,
+      alt=alt,
+      width=width,
+      height=height,
+      decoding='async',
+      loading=eager ? undefined : 'lazy',
+      fetchpriority=eager ? 'high' : undefined
+    )&attributes(attributes)

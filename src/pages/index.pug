@@ -1,0 +1,23 @@
+extends ../layouts/main
+
+block append meta
+  meta(name='description', content=site.description)
+  meta(property='og:type', content='website')
+  meta(property='og:title', content=site.title)
+  meta(property='og:description', content=site.description)
+
+block prepend styles
+  link(rel='preload', as='style', href=site.fonts)
+
+block content
+  include ../includes/svg-sprite
+  include ../components/header
+  main
+    include ../components/sections/hero
+    include ../components/sections/works
+    include ../components/sections/cta
+    include ../components/sections/services
+    include ../components/sections/stats
+    include ../components/sections/clients
+    include ../components/sections/journal
+  include ../components/footer

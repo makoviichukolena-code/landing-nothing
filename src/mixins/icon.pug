@@ -1,0 +1,15 @@
+mixin icon(name, label = null)
+  - let mod = ''
+  case name
+    when 'arrow-up'
+      - mod = 'icon--stroke'
+    default
+      - mod = ''
+  svg.icon(
+    class=mod,
+    aria-hidden=label ? null : 'true',
+    role=label ? 'img' : null,
+    aria-label=label,
+    focusable='false'
+  )&attributes(attributes)
+    use(href=`#icon-${name}`)
