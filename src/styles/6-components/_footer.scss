@@ -1,0 +1,24 @@
+@use '../1-settings/tokens' as *;
+
+.c-footer {
+  border-top: 1px solid $color-border;
+  padding-top: 24px;
+  padding-bottom: 24px;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: $font-mono;
+    font-size: 14px;
+    color: $color-muted;
+  }
+
+  &__copy {
+    font-family: $font-mono;
+    font-size: 14px;
+    color: $color-muted;
+  }
+}

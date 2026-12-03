@@ -1,0 +1,31 @@
+section#contacts.c-section.c-contacts(aria-labelledby="contacts-heading")
+    .o-container
+        h2#contacts-heading.c-section-title.c-contacts__title Contact us
+        .o-grid.c-contacts__grid
+            form.c-contacts__form-col(action="#" method="post")
+                label.c-field
+                    span.u-visually-hidden Name
+                    input.c-field__control(type="text" name="name" autocomplete="name" placeholder="Name" required)
+                label.c-field
+                    span.u-visually-hidden Email
+                    input.c-field__control(type="email" name="email" autocomplete="email" placeholder="Email" required)
+                label.c-field
+                    span.u-visually-hidden Message
+                    textarea.c-field__control.c-field__control--textarea(name="message" placeholder="Message" required)
+                button.c-button.c-button--primary.c-contacts__submit(type="submit") Send
+
+            .c-contacts__info-col
+                .c-contacts__info-item
+                    span.c-contacts__label Phone
+                    a.c-contacts__value(href="tel:+12345555555") +1 234 5555-55-55
+                .c-contacts__info-item
+                    span.c-contacts__label Email
+                    a.c-contacts__value(href="mailto:hello@nothing.com") hello@nothing.com
+                .c-contacts__info-item
+                    span.c-contacts__label Address
+                    p.c-contacts__value
+                        | 400 first ave.
+                        br
+                        | suite 700
+                        br
+                        | Minneapolis, MN 55401

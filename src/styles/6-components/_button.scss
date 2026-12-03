@@ -1,0 +1,45 @@
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mq' as *;
+
+.c-categories {
+  padding-top: 96px;
+
+  @include tablet {
+    padding-top: 120px;
+  }
+
+  &__title {
+    margin-bottom: 32px;
+
+    @include tablet {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include tablet {
+      gap: 48px;
+    }
+  }
+
+  &__actions {
+    margin-top: 32px;
+
+    @include tablet {
+      margin-top: 40px;
+    }
+  }
+
+  &__cta {
+    width: 100%;
+
+    @include tablet {
+      width: auto;
+      min-width: 180px;
+    }
+  }
+}

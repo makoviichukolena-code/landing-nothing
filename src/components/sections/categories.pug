@@ -1,0 +1,19 @@
+section#categories.c-section.c-categories(aria-labelledby="categories-heading")
+    .o-container
+        h2#categories-heading.c-section-title.c-categories__title Browse Nothing products by category
+        .c-categories__list
+            each cat in categories
+                article.c-category-card.c-categories__item
+                    div(class=`c-category-card__pair ${cat.pairModifier}`)
+                        each imgItem in cat.images
+                            img.c-category-card__img(
+                                src=imgItem.src
+                                alt=imgItem.alt
+                                width=imgItem.width
+                                height=imgItem.height
+                                loading="lazy"
+                            )
+                    h3.c-category-card__title= cat.title
+
+        .c-categories__actions
+            a.c-button.c-button--primary.c-categories__cta(href="#contacts") View all

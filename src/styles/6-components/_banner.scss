@@ -1,0 +1,43 @@
+@use '../1-settings/tokens' as *;
+
+.c-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 48px;
+  border: 2px solid transparent;
+  border-radius: $radius-btn;
+  font-family: $font-display;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+          background-color 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid $color-ink;
+    outline-offset: 2px;
+  }
+
+  &--primary {
+    background-color: $color-btn-dark;
+    color: $color-white;
+
+    &:hover {
+      background-color: $color-btn-hover;
+      color: $color-ink;
+      border-color: $color-border;
+    }
+
+    &:active {
+      background-color: #141414;
+      color: $color-white;
+      border-color: transparent;
+    }
+  }
+}

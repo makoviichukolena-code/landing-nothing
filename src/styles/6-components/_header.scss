@@ -1,0 +1,190 @@
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mq' as *;
+
+.c-header {
+  position: relative;
+  z-index: 20;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    padding-bottom: 24px;
+
+    @include tablet {
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+  }
+
+  &__logo {
+    font-family: $font-display;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: $color-ink;
+
+    &:focus-visible {
+      outline: 2px solid $color-ink;
+      outline-offset: 4px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  &__phone-action {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__phone-preview {
+    display: none;
+    font-family: $font-mono;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: $color-ink;
+    white-space: nowrap;
+
+    @include tablet {
+      .c-header__phone-action:hover &,
+      .c-header__phone-action:focus-within & {
+        display: inline-block;
+      }
+    }
+  }
+
+  &__icon-link,
+  &__icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $color-ink;
+      outline-offset: 4px;
+    }
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+
+    &--hover {
+      display: none;
+    }
+  }
+
+  &__icon-btn:hover &__icon--default,
+  &__icon-btn:focus-visible &__icon--default {
+    display: none;
+  }
+
+  &__icon-btn:hover &__icon--hover,
+  &__icon-btn:focus-visible &__icon--hover {
+    display: block;
+  }
+
+  &__toggle-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__toggle-input:focus-visible + &__icon-btn {
+    outline: 2px solid $color-ink;
+    outline-offset: 4px;
+  }
+
+  &__drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    flex-direction: column;
+    background-color: $color-surface;
+    overflow-y: auto;
+  }
+
+  &__toggle-input:checked ~ &__drawer {
+    display: flex;
+  }
+
+  &__nav {
+    margin-top: 40px;
+  }
+
+  &__nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__nav-link {
+    font-family: $font-display;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    color: $color-ink;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-ink;
+      outline-offset: 4px;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  &__phone {
+    font-family: $font-mono;
+    font-size: 16px;
+    text-decoration: none;
+    color: $color-ink;
+
+    &:focus-visible {
+      outline: 2px solid $color-ink;
+      outline-offset: 4px;
+    }
+  }
+
+  &__call-link {
+    font-family: $font-display;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: $color-ink;
+    border-bottom: 1px solid $color-ink;
+    padding-bottom: 4px;
+
+    &:focus-visible {
+      outline: 2px solid $color-ink;
+      outline-offset: 4px;
+    }
+  }
+}

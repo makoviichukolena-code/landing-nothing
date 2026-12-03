@@ -1,0 +1,36 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mq' as *;
+
+.o-container {
+  width: 100%;
+  max-width: map.get($container-max, mobile);
+  margin-inline: auto;
+  padding-inline: map.get($gutter, mobile);
+
+  @include from-tablet {
+    max-width: map.get($container-max, tablet);
+    padding-inline: map.get($gutter, tablet);
+  }
+
+  @include from-desktop {
+    max-width: map.get($container-max, desktop);
+    padding-inline: map.get($gutter, desktop);
+  }
+}
+
+.o-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+
+  @include from-tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  @include from-desktop {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}

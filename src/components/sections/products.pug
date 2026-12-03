@@ -1,0 +1,17 @@
+section#recommended.c-section.c-products(aria-labelledby="recommended-heading")
+    .o-container
+        h2#recommended-heading.c-section-title.c-products__title Recommended
+        .c-products__list
+            each item in products
+                article.c-product-card.c-products__item
+                    .c-product-card__media
+                        img.c-product-card__img(
+                            src=item.img
+                            alt=item.alt
+                            width=item.width
+                            height=item.height
+                            loading="lazy"
+                        )
+                    h3.c-product-card__title= item.title
+                    p.c-product-card__desc= item.desc
+                    p.c-product-card__price= item.price

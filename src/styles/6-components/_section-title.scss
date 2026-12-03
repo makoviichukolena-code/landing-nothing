@@ -1,0 +1,21 @@
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mq' as *;
+
+.c-section-title {
+  font-family: $font-display;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: $color-ink;
+
+  @include tablet {
+    font-size: 40px;
+    line-height: 1.05;
+  }
+
+  @include desktop {
+    font-size: 48px;
+    line-height: 48px;
+  }
+}

@@ -2,32 +2,36 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const inputDir = 'src-images';
-const outputDir = 'src/assets/images';
+const inputImagesDir = 'src/assets/images';
+const outputImagesDir = 'public/images';
+const inputIconsDir = 'src/assets/icons';
+const outputIconsDir = 'public/icons';
 
-await fs.mkdir(outputDir, { recursive: true });
-const files = await fs.readdir(inputDir);
+await fs.mkdir(outputImagesDir, { recursive: true });
+const imageEntries = await fs.readdir(inputImagesDir, { withFileTypes: true });
 
-for (const file of files) {
-    if (!/\.(png|jpe?g|webp)$/i.test(file)) {
-        continue;
-    }
+for (const entry of imageEntries) {
+    if (!entry.isFile()) continue;
 
-    const name = path.parse(file).name;
-    const srcPath = path.join(inputDir, file);
+    const ext = path.extname(entry.name).toLowerCase();
+    if (ext !== '.png') continue;
 
-    await sharp(srcPath)
-        .resize({ width: 1200, withoutEnlargement: true })
-        .webp({ quality: 82 })
-        .toFile(path.join(outputDir, name + '.webp'));
+    const fullPath = path.join(inputImagesDir, entry.name);
+    const outPath = path.join(outputImagesDir, entry.name.toLowerCase());
 
-    await sharp(srcPath)
-        .resize({ width: 1200, withoutEnlargement: true })
-        .avif({ quality: 65 })
-        .toFile(path.join(outputDir, name + '.avif'));
+    await sharp(fullPath)
+        .png({ quality: 85, compressionLevel: 8 })
+        .toFile(outPath);
+}
 
-    await sharp(srcPath)
-        .resize({ width: 1200, withoutEnlargement: true })
-        .jpeg({ quality: 82 })
-        .toFile(path.join(outputDir, name + '.jpg'));
+await fs.mkdir(outputIconsDir, { recursive: true });
+const iconEntries = await fs.readdir(inputIconsDir, { withFileTypes: true });
+
+for (const entry of iconEntries) {
+    if (!entry.isFile()) continue;
+    if (path.extname(entry.name).toLowerCase() !== '.svg') continue;
+
+    const srcIcon = path.join(inputIconsDir, entry.name);
+    const destIcon = path.join(outputIconsDir, entry.name);
+    await fs.copyFile(srcIcon, destIcon);
 }

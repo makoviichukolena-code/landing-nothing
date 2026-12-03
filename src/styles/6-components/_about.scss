@@ -1,0 +1,75 @@
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mq' as *;
+
+.c-about {
+  padding-top: 96px;
+
+  @include tablet {
+    padding-top: 120px;
+  }
+
+  &__banner {
+    width: 100%;
+    margin-bottom: 48px;
+    overflow: hidden;
+
+    @include tablet {
+      margin-bottom: 64px;
+    }
+  }
+
+  &__banner-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center center;
+
+    @include tablet {
+      height: 400px;
+    }
+
+    @include desktop {
+      height: 526px;
+    }
+  }
+
+  &__grid {
+    align-items: start;
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+    margin-bottom: 24px;
+
+    @include tablet {
+      grid-column: 1 / 3;
+      margin-bottom: 0;
+    }
+
+    @include desktop {
+      grid-column: 1 / 6;
+    }
+  }
+
+  &__content {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @include tablet {
+      grid-column: 3 / 7;
+    }
+
+    @include desktop {
+      grid-column: 7 / 13;
+    }
+  }
+
+  &__text {
+    font-family: $font-mono;
+    font-size: 16px;
+    line-height: 1.4;
+    color: $color-ink;
+  }
+}
